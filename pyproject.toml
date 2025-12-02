@@ -1,0 +1,91 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/eopf_explorer_notebook"]
+
+[project]
+name = "eopf-explorer-notebook"
+version = "0.1.0"
+description = "Example notebooks demonstrating the advantages of GeoZarr format for Earth observation data"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "EOPF Explorer", email = "info@eopf-explorer.eu" }]
+keywords = ["geozarr", "zarr", "sentinel", "earth-observation", "notebooks", "jupyter"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: GIS",
+    "Topic :: Scientific/Engineering :: Atmospheric Science",
+]
+
+dependencies = [
+    "xarray>=2024.0.0",
+    "zarr>=2.18.0",
+    "dask[array,distributed]>=2024.0.0",
+    "numpy>=1.26.0",
+    "rioxarray>=0.15.0",
+    "cf-xarray>=0.9.0",
+    "pyproj>=3.7.0",
+    "s3fs>=2024.0.0",
+    "matplotlib>=3.8.0",
+    "cartopy>=0.22.0",
+    "notebook>=7.0.0",
+    "jupyterlab>=4.0.0",
+    "ipykernel>=6.29.0",
+    "ipywidgets>=8.1.0",
+    "eopf-geozarr @ git+https://github.com/EOPF-Explorer/data-model.git",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.8.0",
+    "pre-commit>=3.7.0",
+    "nbqa>=1.8.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/lhoupert/eopf-explorer-notebook"
+Repository = "https://github.com/lhoupert/eopf-explorer-notebook"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+indent-width = 4
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "UP",  # pyupgrade
+]
+ignore = [
+    "E501",   # line too long (handled by formatter)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"notebooks/*.ipynb" = [
+    "E402",  # module level import not at top of file (common in notebooks)
+    "F401",  # imported but unused (common in example notebooks)
+    "I001",  # import block is un-sorted (common in notebooks)
+    "B905",  # zip() without strict (not needed in examples)
+    "W293",  # blank line contains whitespace (common in docstrings)
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
